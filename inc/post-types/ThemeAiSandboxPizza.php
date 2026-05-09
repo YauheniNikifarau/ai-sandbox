@@ -72,7 +72,7 @@ class ThemeAiSandboxPizza {
 				'single'            => true,
 				'default'           => '',
 				'show_in_rest'      => true,
-				'sanitize_callback' => 'sanitize_text_field',
+				'sanitize_callback' => [ $this, 'sanitize_price_value' ],
 				'auth_callback'     => static function() {
 					return current_user_can( 'edit_posts' );
 				},
@@ -149,7 +149,36 @@ class ThemeAiSandboxPizza {
 			return;
 		}
 
-		$price = sanitize_text_field( wp_unslash( $_POST['theme_ai_sandbox_pizza_price'] ) );
+		$price = $this->sanitize_price_value( wp_unslash( $_POST['theme_ai_sandbox_pizza_price'] ) );
+		if ( '' === $price ) {
+			delete_post_meta( $post_id, 'price' );
+			return;
+		}
+
 		update_post_meta( $post_id, 'price', $price );
+	}
+
+	/**
+	 * Sanitizes pizza price value and keeps numeric-only format.
+	 *
+	 * @param mixed $price Raw price value.
+	 * @return string
+	 */
+	public function sanitize_price_value( $price ) {
+		if ( ! is_scalar( $price ) ) {
+			return '';
+		}
+
+		$price_value = str_replace( ',', '.', trim( (string) $price ) );
+		if ( '' === $price_value || ! is_numeric( $price_value ) ) {
+			return '';
+		}
+
+		$normalized_price = (string) (float) $price_value;
+		if ( (float) $normalized_price < 0 ) {
+			return '';
+		}
+
+		return $normalized_price;
 	}
 }

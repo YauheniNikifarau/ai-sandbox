@@ -57,6 +57,6 @@ class InitShortcodes {
 			return;
 		}
 
-		error_log( 'theme_ai_sandbox: pizza_list shortcode registered = ' . ( shortcode_exists( 'pizza_list' ) ? 'yes' : 'no' ) );
+		error_log( 'theme_ai_sandbox: pizza-list shortcode registered = ' . ( shortcode_exists( 'pizza-list' ) ? 'yes' : 'no' ) );
 	}
 }

@@ -34,25 +34,33 @@ class ThemeAiSandboxFilters {
 	}
 
 	/**
-	 * Disables Gutenberg editor for posts.
+	 * Disables Gutenberg editor for pizza posts.
 	 *
 	 * @param bool    $use_block_editor Whether the block editor should be used.
 	 * @param WP_Post $post Current post object.
 	 * @return bool
 	 */
 	public function disable_gutenberg( $use_block_editor, $post ) {
-		return false;
+		if ( $post instanceof WP_Post && 'pizza' === $post->post_type ) {
+			return false;
+		}
+
+		return $use_block_editor;
 	}
 
 	/**
-	 * Disables Gutenberg editor for post types.
+	 * Disables Gutenberg editor for pizza post type.
 	 *
 	 * @param bool   $use_block_editor Whether the block editor should be used.
 	 * @param string $post_type Current post type.
 	 * @return bool
 	 */
 	public function disable_gutenberg_for_post_type( $use_block_editor, $post_type ) {
-		return false;
+		if ( 'pizza' === $post_type ) {
+			return false;
+		}
+
+		return $use_block_editor;
 	}
 }
 
