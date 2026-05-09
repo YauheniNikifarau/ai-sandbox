@@ -140,6 +140,12 @@ add_action( 'widgets_init', 'theme_ai_sandbox_widgets_init' );
 function theme_ai_sandbox_scripts() {
 	wp_enqueue_style( 'theme_ai_sandbox-style', get_stylesheet_uri(), array(), _S_VERSION );
 	wp_style_add_data( 'theme_ai_sandbox-style', 'rtl', 'replace' );
+	wp_enqueue_style(
+		'theme-ai-sandbox-theme',
+		get_template_directory_uri() . '/css/theme_ai_sandbox.css',
+		[ 'theme_ai_sandbox-style' ],
+		_S_VERSION
+	);
 
 	wp_enqueue_script( 'theme_ai_sandbox-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true );
 
@@ -175,4 +181,28 @@ require get_template_directory() . '/inc/customizer.php';
 if ( defined( 'JETPACK__VERSION' ) ) {
 	require get_template_directory() . '/inc/jetpack.php';
 }
+
+/**
+ * Pizza custom post type and related features.
+ */
+require get_template_directory() . '/inc/post-types/ThemeAiSandboxPizza.php';
+
+new ThemeAiSandboxPizza();
+
+/**
+ * Theme hooks bootstrap.
+ */
+require get_template_directory() . '/inc/hooks/ThemeAiSandboxHooks.php';
+
+/**
+ * Theme filters bootstrap.
+ */
+require get_template_directory() . '/inc/filters/ThemeAiSandboxFilters.php';
+
+/**
+ * Theme shortcodes bootstrap.
+ */
+require get_template_directory() . '/inc/shortcodes/InitShortcodes.php';
+
+new InitShortcodes();
 

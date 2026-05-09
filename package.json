@@ -37,7 +37,9 @@
   },
   "scripts": {
     "watch": "node-sass sass/ -o ./ --source-map true --output-style expanded --indent-type tab --indent-width 1 -w",
+    "watch:theme": "node-sass css/theme_ai_sandbox.scss css/theme_ai_sandbox.css --output-style expanded --source-map true -w",
     "compile:css": "node-sass sass/ -o ./ && stylelint '*.css' --fix || true && stylelint '*.css' --fix",
+    "compile:theme": "node-sass css/theme_ai_sandbox.scss css/theme_ai_sandbox.css --output-style expanded --source-map false",
     "compile:rtl": "rtlcss style.css style-rtl.css",
     "lint:scss": "wp-scripts lint-style 'sass/**/*.scss'",
     "lint:js": "wp-scripts lint-js 'js/*.js'",

@@ -887,6 +887,16 @@ textarea {
 	display: none;
 }
 
+.page-title-only {
+	padding: 32px 24px;
+}
+
+.page-title-only__title {
+	margin: 0;
+	font-size: 32px;
+	line-height: 1.2;
+}
+
 /* Re-display the Theme Footer when Infinite Scroll has reached its end. */
 .infinity-end.neverending .site-footer {
 	display: block;

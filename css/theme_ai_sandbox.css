@@ -1,0 +1,18 @@
+.site-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid #cdd9eb;
+  background-color: #f3f7fd;
+}
+
+.site-footer {
+  padding: 16px 24px;
+  border-top: 1px solid #cdd9eb;
+  background-color: #eef4fc;
+}
+
+.site-info {
+  font-size: 14px;
+  color: #365a87;
+}
+
+/*# sourceMappingURL=theme_ai_sandbox.css.map */
